@@ -1,6 +1,7 @@
 package com.javaai.langchain4j.agent.planning;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.javaai.langchain4j.agent.assistant.PlanningAssistant;
 import com.javaai.langchain4j.agent.perception.DomainType;
 import com.javaai.langchain4j.agent.perception.IntentType;
 import com.javaai.langchain4j.agent.perception.OutputFormat;

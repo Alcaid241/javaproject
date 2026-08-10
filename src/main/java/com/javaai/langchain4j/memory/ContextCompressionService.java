@@ -1,6 +1,7 @@
 /** 文件职责：封装对应领域的业务流程，并协调下层组件完成处理。 */
 package com.javaai.langchain4j.memory;
 
+import com.javaai.langchain4j.agent.assistant.ContextCompressionAssistant;
 import com.javaai.langchain4j.memory.store.RedisBackedChatMemoryStore;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.ChatMessageSerializer;

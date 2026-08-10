@@ -2,6 +2,7 @@
 package com.javaai.langchain4j.agent.perception;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.javaai.langchain4j.agent.assistant.PerceptionAssistant;
 import com.javaai.langchain4j.knowledge.metric.MetricDictionary;
 import com.javaai.langchain4j.prompt.PromptRegistry;
 import java.util.LinkedHashMap;

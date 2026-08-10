@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.javaai.langchain4j.agent.assistant.PerceptionAssistant;
 import com.javaai.langchain4j.knowledge.metric.MetricDictionary;
 import com.javaai.langchain4j.prompt.PromptRegistry;
 import org.junit.jupiter.api.Test;

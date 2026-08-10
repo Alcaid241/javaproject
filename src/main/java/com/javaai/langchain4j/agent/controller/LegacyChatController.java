@@ -29,6 +29,7 @@ public class LegacyChatController {
     this.events = events;
   }
 
+  /** 使用旧版纯文本流协议发起对话，内部仍委托给统一 Agent 任务管线。 */
   @Operation(summary = "对话（兼容文本流）")
   @PostMapping(value = "/chat", produces = "text/stream;charset=utf-8")
   public Flux<String> chat(@RequestBody AgentTaskRequest form, @AuthenticationPrincipal User user) {

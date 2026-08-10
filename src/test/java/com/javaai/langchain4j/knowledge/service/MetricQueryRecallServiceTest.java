@@ -5,7 +5,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.javaai.langchain4j.knowledge.assistant.MetricValueRecallExtractor;
+import com.javaai.langchain4j.agent.assistant.MetricValueRecallExtractor;
 import com.javaai.langchain4j.knowledge.dto.BankMetricPoint;
 import com.javaai.langchain4j.knowledge.metric.MetricQuery;
 import com.javaai.langchain4j.knowledge.model.VectorRecallMatch;
