@@ -4,7 +4,7 @@ import com.javaai.langchain4j.agent.perception.*;
 import com.javaai.langchain4j.agent.planning.*;
 import com.javaai.langchain4j.agent.skill.*;
 import com.javaai.langchain4j.knowledge.metric.MetricNormalizationResult;
-import com.javaai.langchain4j.knowledge.validation.EvidenceValidationSkill;
+import com.javaai.langchain4j.agent.skill.builtin.EvidenceValidationSkill;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;

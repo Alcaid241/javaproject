@@ -1,5 +1,5 @@
 /** 文件职责：负责对应领域数据的持久化、查询或存储适配。 */
-package com.javaai.langchain4j.knowledge.skill;
+package com.javaai.langchain4j.knowledge.annualreport;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;

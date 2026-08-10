@@ -1,8 +1,9 @@
 /** 文件职责：对年报解析器输出执行确定性字段校验、单位归一化和冲突隔离。 */
-package com.javaai.langchain4j.knowledge.skill;
+package com.javaai.langchain4j.knowledge.annualreport.provider.builtin;
 
 import com.javaai.langchain4j.knowledge.metric.BankMetricDefinition;
 import com.javaai.langchain4j.knowledge.metric.MetricDictionary;
+import com.javaai.langchain4j.knowledge.annualreport.ValidatedMetricCandidate;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

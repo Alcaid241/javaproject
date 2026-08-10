@@ -1,5 +1,8 @@
 package com.javaai.langchain4j.knowledge.skill;
 
+import com.javaai.langchain4j.knowledge.annualreport.AnnualReportMetricCandidateStore;
+import com.javaai.langchain4j.knowledge.annualreport.ValidatedMetricCandidate;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;

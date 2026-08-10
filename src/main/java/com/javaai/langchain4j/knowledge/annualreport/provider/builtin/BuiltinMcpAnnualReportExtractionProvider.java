@@ -1,18 +1,19 @@
 /** 文件职责：定义或实现可由 Agent 编排器调度的领域技能。 */
-package com.javaai.langchain4j.knowledge.skill;
+package com.javaai.langchain4j.knowledge.annualreport.provider.builtin;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.javaai.langchain4j.knowledge.annualreport.AnnualReportExtractionProvider;
+import com.javaai.langchain4j.knowledge.annualreport.AnnualReportExtractionRequest;
+import com.javaai.langchain4j.knowledge.annualreport.AnnualReportExtractionResult;
 import com.javaai.langchain4j.knowledge.metric.MetricDictionary;
-import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentTask;
+import com.javaai.langchain4j.knowledge.annualreport.ValidatedMetricCandidate;
 import com.javaai.langchain4j.mcp.McpToolClient;
 import com.javaai.langchain4j.mcp.McpToolRequest;
 import com.javaai.langchain4j.mcp.McpToolResult;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,69 +22,51 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Bank annual-report preprocessing Skill used by the upload ingestion pipeline, never by user-query
- * planning.
+ * Built-in MCP implementation of the replaceable annual-report extraction provider contract.
  */
 @Component
-public class BankAnnualReportIngestionSkill implements KnowledgeIngestionSkill {
-  private static final Logger log = LoggerFactory.getLogger(BankAnnualReportIngestionSkill.class);
+public class BuiltinMcpAnnualReportExtractionProvider implements AnnualReportExtractionProvider {
+  private static final Logger log =
+      LoggerFactory.getLogger(BuiltinMcpAnnualReportExtractionProvider.class);
   private static final List<String> SECTIONS = List.of("1.3", "1.4", "1.5");
 
   private final McpToolClient parser;
   private final ObjectMapper json;
   private final MetricDictionary metrics;
   private final AnnualReportMetricCandidateValidator validator;
-  private final AnnualReportMetricCandidateStore candidateStore;
   private final String toolName;
   private final String parserDocumentRoot;
-  private final boolean enabled;
 
-  public BankAnnualReportIngestionSkill(
+  public BuiltinMcpAnnualReportExtractionProvider(
       @Qualifier("mcpSseToolClient") McpToolClient parser,
       ObjectMapper json,
       MetricDictionary metrics,
       AnnualReportMetricCandidateValidator validator,
-      AnnualReportMetricCandidateStore candidateStore,
-      @Value("${annual-report.ingestion.enabled:true}") boolean enabled,
       @Value("${annual-report.mcp.tool-name:annual_report.extract_metrics}") String toolName,
       @Value("${annual-report.mcp.document-root:}") String parserDocumentRoot) {
     this.parser = parser;
     this.json = json;
     this.metrics = metrics;
     this.validator = validator;
-    this.candidateStore = candidateStore;
-    this.enabled = enabled;
     this.toolName = toolName;
     this.parserDocumentRoot = parserDocumentRoot == null ? "" : parserDocumentRoot.trim();
   }
 
   @Override
   public String id() {
-    return "knowledge.bank-annual-report.ingest";
+    return "builtin-mcp";
   }
 
   @Override
-  public int priority() {
-    return 100;
-  }
-
-  @Override
-  public boolean supports(KnowledgeDocumentTask document) {
-    String name =
-        document == null || document.getFileName() == null
-            ? ""
-            : document.getFileName().toLowerCase(Locale.ROOT);
-    return enabled && name.endsWith(".pdf");
-  }
-
-  @Override
-  public Optional<PreparedIngestionDocument> execute(KnowledgeDocumentTask document) {
-    if (!supports(document)) return Optional.empty();
+  public AnnualReportExtractionResult extract(AnnualReportExtractionRequest document) {
+    if (document == null || document.fileName() == null || !document.fileName().toLowerCase().endsWith(".pdf")) {
+      throw new IllegalArgumentException("当前年报提取方案仅支持PDF文件");
+    }
     long started = System.nanoTime();
     try {
       McpToolResult response = parser.call(toolName, request(document));
       if (!response.success()) {
-        throw new IllegalStateException("年报Python摄取Skill调用失败: " + response.error());
+        throw new IllegalStateException("内置年报提取方案调用Python服务失败: " + response.error());
       }
       Map<String, Object> payload = unwrap(response.content());
       String status = String.valueOf(payload.getOrDefault("status", "COMPLETED"));
@@ -94,18 +77,15 @@ public class BankAnnualReportIngestionSkill implements KnowledgeIngestionSkill {
       }
       List<Map<String, Object>> records = maps(payload.get("records"));
       if (records.isEmpty()) {
-        candidateStore.replace(document.getId(), document.getUserId(), List.of());
         throw new IllegalStateException("Annual-report parser returned no metric candidates");
       }
       List<ValidatedMetricCandidate> candidates =
-          validator.validate(document.getFileName(), records);
-      candidateStore.replace(document.getId(), document.getUserId(), candidates);
+          validator.validate(document.fileName(), records);
       List<ValidatedMetricCandidate> valid =
           candidates.stream()
               .filter(item -> item.status() == ValidatedMetricCandidate.Status.VALID)
               .toList();
       if (valid.isEmpty()) throw new IllegalStateException("No metric candidate passed validation");
-      String text = validatedEvidenceText(document.getFileName(), valid);
       Map<String, Object> metadata = new LinkedHashMap<>();
       metadata.put("status", status);
       metadata.put("routing", map(payload.get("routing")));
@@ -133,24 +113,24 @@ public class BankAnnualReportIngestionSkill implements KnowledgeIngestionSkill {
               .count());
       metadata.put("durationMs", elapsed(started));
       log.info(
-          "年报摄取Skill完成: taskId={}, records={}, durationMs={}",
-          document.getId(),
+          "内置年报提取方案完成: taskId={}, records={}, durationMs={}",
+          document.documentId(),
           records.size(),
           metadata.get("durationMs"));
       // 年报专用链路只消费 Python 在目标章节内召回的指标原文证据，禁止回到全文解析。
-      return Optional.of(new PreparedIngestionDocument(text, id(), metadata, true));
+      return new AnnualReportExtractionResult(id(), "1.0.0", candidates, metadata);
     } catch (RuntimeException error) {
       throw error;
     } catch (Exception error) {
-      throw new IllegalStateException("年报Python摄取Skill异常: " + readable(error), error);
+      throw new IllegalStateException("内置年报提取方案异常: " + readable(error), error);
     }
   }
 
-  private McpToolRequest request(KnowledgeDocumentTask document) {
+  private McpToolRequest request(AnnualReportExtractionRequest document) {
     Map<String, Object> arguments = new LinkedHashMap<>();
-    arguments.put("documentId", document.getId().toString());
+    arguments.put("documentId", document.documentId().toString());
     arguments.put("fileUri", parserFileUri(document));
-    arguments.put("fileName", document.getFileName());
+    arguments.put("fileName", document.fileName());
     arguments.put("sections", SECTIONS);
     arguments.put("metricCodes", List.of());
     arguments.put("metricCatalog", metricCatalog());
@@ -159,15 +139,15 @@ public class BankAnnualReportIngestionSkill implements KnowledgeIngestionSkill {
     arguments.put("ocrEnabled", true);
     return new McpToolRequest(
         "ingest bank annual report metric evidence",
-        document.getId().toString(),
+        document.documentId().toString(),
         10_000,
         arguments);
   }
 
-  private String parserFileUri(KnowledgeDocumentTask document) {
-    if (parserDocumentRoot.isBlank()) return document.getStoredPath().toUri().toString();
+  private String parserFileUri(AnnualReportExtractionRequest document) {
+    if (parserDocumentRoot.isBlank()) return document.fileUri().toString();
     String root = parserDocumentRoot.endsWith("/") ? parserDocumentRoot : parserDocumentRoot + "/";
-    String relative = document.getUserId() + "/" + document.getStoredPath().getFileName();
+    String relative = document.userId() + "/" + java.nio.file.Path.of(document.fileUri()).getFileName();
     return java.net.URI.create(root).resolve(relative).toString();
   }
 

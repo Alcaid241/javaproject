@@ -1,5 +1,8 @@
 package com.javaai.langchain4j.knowledge.skill;
 
+import com.javaai.langchain4j.knowledge.annualreport.ValidatedMetricCandidate;
+import com.javaai.langchain4j.knowledge.annualreport.provider.builtin.AnnualReportMetricCandidateValidator;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.javaai.langchain4j.knowledge.metric.MetricDictionary;
 import org.junit.jupiter.api.Test;

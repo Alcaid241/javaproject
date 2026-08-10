@@ -3,7 +3,7 @@ package com.javaai.langchain4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.javaai.langchain4j.knowledge.skill.AnnualReportMetricCandidateStore;
+import com.javaai.langchain4j.knowledge.annualreport.AnnualReportMetricCandidateStore;
 import java.util.List;
 import java.util.UUID;
 

@@ -1,5 +1,5 @@
 /** 文件职责：定义或实现可由 Agent 编排器调度的领域技能。 */
-package com.javaai.langchain4j.knowledge.validation;
+package com.javaai.langchain4j.agent.skill.builtin;
 
 import com.javaai.langchain4j.agent.planning.AtomicTask;
 import com.javaai.langchain4j.agent.planning.TaskType;

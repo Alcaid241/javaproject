@@ -1,5 +1,5 @@
 /** 文件职责：定义跨组件传递的结构化数据及其字段语义。 */
-package com.javaai.langchain4j.knowledge.skill;
+package com.javaai.langchain4j.knowledge.annualreport;
 
 import java.math.BigDecimal;
 import java.util.List;

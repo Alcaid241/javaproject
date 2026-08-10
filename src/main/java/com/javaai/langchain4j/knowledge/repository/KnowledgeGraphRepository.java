@@ -4,7 +4,7 @@ package com.javaai.langchain4j.knowledge.repository;
 import com.javaai.langchain4j.knowledge.metric.BankMetricDefinition;
 import com.javaai.langchain4j.knowledge.model.ExtractedMetricValue;
 import com.javaai.langchain4j.knowledge.model.RecalledMetricValue;
-import com.javaai.langchain4j.knowledge.skill.ValidatedMetricCandidate;
+import com.javaai.langchain4j.knowledge.annualreport.ValidatedMetricCandidate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

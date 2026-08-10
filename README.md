@@ -467,6 +467,7 @@ $env:REDIS_HOST="127.0.0.1"
 $env:pinecone_api_key="replace-with-your-pinecone-key"
 $env:ANNUAL_REPORT_MCP_BASE_URL="http://localhost:8088"
 $env:ANNUAL_REPORT_MCP_DOCUMENT_ROOT="file:///data/knowledge"
+$env:ANNUAL_REPORT_EXTRACTION_PROVIDER="builtin-mcp" # 可替换为其他 AnnualReportExtractionProvider 的 ID
 ```
 
 模型、数据库和其他参数可在 `application.properties` 中配置或由环境变量覆盖。不要提交真实API Key、数据库密码、JWT密钥或MCP Token；如果历史中曾出现有效凭据，应立即轮换。
