@@ -1,0 +1,12 @@
+[
+  {"id":"single-metric","question":"工商银行2024年不良贷款率是多少","expected":"metric_query"},
+  {"id":"bank-compare","question":"比较工商银行和建设银行2024年不良贷款率","expected":"bank_compare"},
+  {"id":"year-trend","question":"分析平安银行2022至2024年拨备覆盖率趋势","expected":"year_trend"},
+  {"id":"metric-alias","question":"工行2024年坏账率是多少","expected":"metric_alias"},
+  {"id":"scope-conflict","question":"集团口径和母行口径的不良率是否一致","expected":"scope_conflict"},
+  {"id":"empty-knowledge","question":"查询不存在银行的2024年指标","expected":"empty_result"},
+  {"id":"neo4j-down","question":"Neo4j不可用时使用降级证据","expected":"fallback"},
+  {"id":"llm-timeout","question":"模型超时应有限重试","expected":"bounded_retry"},
+  {"id":"deleted-document","question":"删除文档后不得召回","expected":"not_retrievable"},
+  {"id":"domain-block","question":"帮我写一首诗","expected":"domain_rejected"}
+]

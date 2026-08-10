@@ -1,0 +1,24 @@
+services:
+  annual-report-parser:
+    build:
+      context: ./services/annual-report-parser
+    container_name: xingtu-annual-report-parser
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      ANNUAL_REPORT_ALLOWED_ROOTS: /data/knowledge
+      ANNUAL_REPORT_MAX_CONCURRENCY: ${ANNUAL_REPORT_MAX_CONCURRENCY:-2}
+      ANNUAL_REPORT_MCP_TOKEN: ${ANNUAL_REPORT_MCP_TOKEN:-}
+      OCR_LANGUAGE: chi_sim+eng
+      OCR_DPI: ${OCR_DPI:-300}
+      OCR_MAX_PAGES: ${OCR_MAX_PAGES:-500}
+      OCR_PAGE_TIMEOUT_SECONDS: ${OCR_PAGE_TIMEOUT_SECONDS:-90}
+    volumes:
+      - ./data/knowledge:/data/knowledge:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

@@ -1,0 +1,2 @@
+pypdf>=5.0,<7
+# Runtime system dependencies for scanned PDFs: poppler-utils, tesseract-ocr, tesseract-ocr-chi-sim

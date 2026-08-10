@@ -1,0 +1,290 @@
+[
+  {
+    "code": "NPL_RATIO",
+    "canonicalName": "不良贷款率",
+    "aliases": ["不良率", "不良贷款比例", "不良贷款占比", "NPL ratio"],
+    "unit": "%",
+    "formula": "不良贷款余额 / 客户贷款总额 × 100%",
+    "scopeDescription": "期末资产质量指标，应确认集团/银行口径"
+  },
+  {
+    "code": "PROVISION_COVERAGE_RATIO",
+    "canonicalName": "拨备覆盖率",
+    "aliases": ["拨备覆盖", "贷款损失准备覆盖率", "拨备率"],
+    "unit": "%",
+    "formula": "贷款损失准备余额 / 不良贷款余额 × 100%",
+    "scopeDescription": "衡量贷款损失准备覆盖不良贷款的程度"
+  },
+  {
+    "code": "LOAN_PROVISION_RATIO",
+    "canonicalName": "贷款拨备率",
+    "aliases": ["拨贷比", "贷款损失准备充足率", "拨备率"],
+    "unit": "%",
+    "formula": "贷款损失准备余额 / 客户贷款总额 × 100%",
+    "scopeDescription": "不得与拨备覆盖率混用"
+  },
+  {
+    "code": "NET_INTEREST_MARGIN",
+    "canonicalName": "净息差",
+    "aliases": ["NIM", "net interest margin"],
+    "unit": "%",
+    "formula": "净利息收入 / 生息资产平均余额 × 100%",
+    "scopeDescription": "不同银行年化和日均余额口径可能不同"
+  },
+  {
+    "code": "CAPITAL_ADEQUACY_RATIO",
+    "canonicalName": "资本充足率",
+    "aliases": ["总资本充足率", "资本充足"],
+    "unit": "%",
+    "formula": "资本净额 / 风险加权资产 × 100%",
+    "scopeDescription": "应确认监管规则版本及并表口径"
+  },
+  {
+    "code": "TIER1_CAPITAL_ADEQUACY_RATIO",
+    "canonicalName": "一级资本充足率",
+    "aliases": ["一级资本率", "Tier 1 capital ratio"],
+    "unit": "%",
+    "formula": "一级资本净额 / 风险加权资产 × 100%",
+    "scopeDescription": "监管资本指标"
+  },
+  {
+    "code": "CORE_TIER1_CAPITAL_ADEQUACY_RATIO",
+    "canonicalName": "核心一级资本充足率",
+    "aliases": ["核心一级资本率", "核心资本充足率", "CET1 ratio"],
+    "unit": "%",
+    "formula": "核心一级资本净额 / 风险加权资产 × 100%",
+    "scopeDescription": "监管资本核心指标"
+  },
+  {
+    "code": "ROA",
+    "canonicalName": "平均总资产收益率",
+    "aliases": ["ROA", "总资产收益率", "资产收益率"],
+    "unit": "%",
+    "formula": "净利润 / 平均总资产 × 100%",
+    "scopeDescription": "代码按ROA理解，比较时确认平均余额口径"
+  },
+  {
+    "code": "WEIGHTED_AVERAGE_ROE",
+    "canonicalName": "加权平均净资产收益率",
+    "aliases": ["ROE", "净资产收益率", "股东权益回报率"],
+    "unit": "%",
+    "formula": "归属于普通股股东的净利润 / 加权平均净资产 × 100%",
+    "scopeDescription": "应区分平均净资产收益率与加权平均口径"
+  },
+  {
+    "code": "COST_INCOME_RATIO",
+    "canonicalName": "成本收入比",
+    "aliases": ["成本收入率", "成本收益比", "cost-to-income ratio"],
+    "unit": "%",
+    "formula": "业务及管理费 / 营业收入 × 100%",
+    "scopeDescription": "确认是否扣除税金及附加等口径"
+  },
+  {
+    "code": "OPERATING_REVENUE",
+    "canonicalName": "营业收入",
+    "aliases": ["营收", "营业总收入", "经营收入"],
+    "unit": "元",
+    "formula": "按财务报表营业收入项目",
+    "scopeDescription": "确认币种、单位及合并范围"
+  },
+  {
+    "code": "NET_PROFIT",
+    "canonicalName": "净利润",
+    "aliases": ["净利", "税后利润"],
+    "unit": "元",
+    "formula": "利润总额减所得税费用",
+    "scopeDescription": "应区分集团净利润与归母净利润"
+  },
+  {
+    "code": "NET_INTEREST_INCOME",
+    "canonicalName": "利息净收入",
+    "aliases": ["净利息收入", "利息收入净额"],
+    "unit": "元",
+    "formula": "利息收入减利息支出",
+    "scopeDescription": "确认合并范围、币种和年报披露单位"
+  },
+  {
+    "code": "NET_FEE_COMMISSION_INCOME",
+    "canonicalName": "手续费及佣金净收入",
+    "aliases": ["手续费净收入", "净手续费及佣金收入"],
+    "unit": "元",
+    "formula": "手续费及佣金收入减手续费及佣金支出",
+    "scopeDescription": "确认是否包含其他非利息业务收入"
+  },
+  {
+    "code": "NON_INTEREST_INCOME",
+    "canonicalName": "非利息净收入",
+    "aliases": ["非息净收入", "非利息收入"],
+    "unit": "元",
+    "formula": "营业收入减利息净收入",
+    "scopeDescription": "优先采用年报直接披露值，不在提取阶段自行计算"
+  },
+  {
+    "code": "NET_PROFIT_ATTRIBUTABLE_TO_PARENT",
+    "canonicalName": "归母净利润",
+    "aliases": ["归属于本行股东的净利润", "归属于母公司股东的净利润", "归属于普通股股东的净利润"],
+    "unit": "元",
+    "formula": "归属于母公司股东的净利润",
+    "scopeDescription": "不得与集团净利润或扣非净利润混用"
+  },
+  {
+    "code": "BASIC_EPS",
+    "canonicalName": "基本每股收益",
+    "aliases": ["每股收益", "EPS", "基本每股盈利"],
+    "unit": "元/股",
+    "formula": "归属于普通股股东的净利润 / 加权平均普通股股数",
+    "scopeDescription": "区分基本每股收益与稀释每股收益"
+  },
+  {
+    "code": "ADMINISTRATIVE_EXPENSES",
+    "canonicalName": "管理费用",
+    "aliases": ["业务及管理费", "业务及管理费用"],
+    "unit": "元",
+    "formula": "采用财务报表或附注披露口径",
+    "scopeDescription": "不同银行对业务及管理费的分类可能不同"
+  },
+  {
+    "code": "TECHNOLOGY_INVESTMENT",
+    "canonicalName": "科技投入",
+    "aliases": ["信息科技投入", "金融科技投入", "科技费用", "信息科技费用"],
+    "unit": "元",
+    "formula": "采用年报直接披露的科技投入金额",
+    "scopeDescription": "记录投入、费用或资本化口径，不得混用"
+  },
+  {
+    "code": "TECH_INVESTMENT_REVENUE_RATIO",
+    "canonicalName": "科技投入占营业收入比例",
+    "aliases": ["科技投入占营业收入", "科技投入占营收", "信息科技投入占营业收入比例"],
+    "unit": "%",
+    "formula": "科技投入 / 营业收入 × 100%",
+    "scopeDescription": "优先采用年报直接披露比例并保留计算口径"
+  },
+  {
+    "code": "EMPLOYEE_COST",
+    "canonicalName": "员工成本",
+    "aliases": ["职工费用", "员工费用", "职工薪酬"],
+    "unit": "元",
+    "formula": "采用年报附注披露口径",
+    "scopeDescription": "确认是否包含社会保险、福利及离职后福利"
+  },
+  {
+    "code": "OPERATING_CASH_FLOW_NET",
+    "canonicalName": "经营活动产生的现金流量净额",
+    "aliases": ["经营活动现金流", "经营现金流量净额"],
+    "unit": "元",
+    "formula": "经营活动现金流入减经营活动现金流出",
+    "scopeDescription": "银行现金流结构特殊，应保留报告期和合并口径"
+  },
+  {
+    "code": "INVESTING_CASH_FLOW_NET",
+    "canonicalName": "投资活动产生的现金流量净额",
+    "aliases": ["投资活动现金流", "投资现金流量净额"],
+    "unit": "元",
+    "formula": "投资活动现金流入减投资活动现金流出",
+    "scopeDescription": "保留正负号、报告期和合并口径"
+  },
+  {
+    "code": "FIXED_ASSETS",
+    "canonicalName": "固定资产",
+    "aliases": ["固定资产净额", "固定资产账面价值"],
+    "unit": "元",
+    "formula": "采用资产负债表或附注期末账面价值",
+    "scopeDescription": "区分原值、累计折旧和账面净值"
+  },
+  {
+    "code": "INTANGIBLE_ASSETS",
+    "canonicalName": "无形资产",
+    "aliases": ["无形资产净额", "无形资产账面价值"],
+    "unit": "元",
+    "formula": "采用资产负债表或附注期末账面价值",
+    "scopeDescription": "区分原值、累计摊销和账面净值"
+  },
+  {
+    "code": "RISK_WEIGHTED_ASSETS",
+    "canonicalName": "风险加权资产",
+    "aliases": ["风险加权资产总额", "风险暴露加权资产"],
+    "unit": "元",
+    "formula": "采用资本充足率报告披露口径",
+    "scopeDescription": "确认监管规则版本、并表范围和风险类型"
+  },
+  {
+    "code": "CORPORATE_LOAN_BALANCE",
+    "canonicalName": "公司贷款余额",
+    "aliases": ["企业贷款余额", "对公贷款余额", "公司类贷款余额"],
+    "unit": "元",
+    "formula": "采用报告期末公司贷款账面余额",
+    "scopeDescription": "确认是否包含票据贴现及境外业务"
+  },
+  {
+    "code": "RETAIL_AUM",
+    "canonicalName": "零售客户资产管理规模",
+    "aliases": ["零售AUM", "零售客户AUM", "零售客户总资产"],
+    "unit": "元",
+    "formula": "采用银行年报披露的零售客户资产管理口径",
+    "scopeDescription": "不同银行AUM统计边界可能不同"
+  },
+  {
+    "code": "RETAIL_CUSTOMER_COUNT",
+    "canonicalName": "零售客户数",
+    "aliases": ["零售客户数量", "个人客户数", "个人客户数量"],
+    "unit": "户",
+    "formula": "采用报告期末客户数量",
+    "scopeDescription": "确认是否为累计客户、有效客户或活跃客户"
+  },
+  {
+    "code": "MOBILE_BANK_MAU",
+    "canonicalName": "手机银行月活跃用户数",
+    "aliases": ["手机银行MAU", "手机银行月活跃用户", "月活跃用户数"],
+    "unit": "户",
+    "formula": "采用年报披露的月活跃用户统计口径",
+    "scopeDescription": "确认月份、去重规则及个人或企业用户范围"
+  },
+  {
+    "code": "WEALTH_MANAGEMENT_AUM",
+    "canonicalName": "财富管理规模",
+    "aliases": ["财富管理AUM", "财富客户资产管理规模", "财富AUM"],
+    "unit": "元",
+    "formula": "采用银行披露的财富管理客户资产口径",
+    "scopeDescription": "与零售AUM、私行AUM比较时确认客群范围"
+  },
+  {
+    "code": "PRIVATE_BANKING_CUSTOMERS",
+    "canonicalName": "私人银行客户数",
+    "aliases": ["私人银行客户", "私行客户数", "私行客户"],
+    "unit": "户",
+    "formula": "采用报告期末私人银行客户数量",
+    "scopeDescription": "确认私人银行客户资产门槛"
+  },
+  {
+    "code": "TECH_FINANCE_LOAN_BALANCE",
+    "canonicalName": "科技金融贷款余额",
+    "aliases": ["科技企业贷款余额", "科技型企业贷款余额", "科技金融贷款"],
+    "unit": "元",
+    "formula": "采用年报披露的科技金融贷款期末余额",
+    "scopeDescription": "确认科技企业认定标准和贷款范围"
+  },
+  {
+    "code": "GREEN_LOAN_BALANCE",
+    "canonicalName": "绿色贷款余额",
+    "aliases": ["绿色信贷余额", "绿色融资余额", "绿色贷款"],
+    "unit": "元",
+    "formula": "采用监管绿色贷款统计口径",
+    "scopeDescription": "确认监管分类标准、并表范围和报告期"
+  },
+  {
+    "code": "TECH_STAFF_COUNT",
+    "canonicalName": "科技人员数量",
+    "aliases": ["科技人员", "信息科技人员", "金融科技人员", "科技员工数量"],
+    "unit": "人",
+    "formula": "采用报告期末科技人员统计数量",
+    "scopeDescription": "确认自有人员、外包人员及科技子公司是否纳入"
+  },
+  {
+    "code": "TECH_STAFF_RATIO",
+    "canonicalName": "科技人员占比",
+    "aliases": ["科技人员比例", "信息科技人员占比", "金融科技人员占比"],
+    "unit": "%",
+    "formula": "科技人员数量 / 员工总数 × 100%",
+    "scopeDescription": "确认人员范围和期末或平均人数口径"
+  }
+]
