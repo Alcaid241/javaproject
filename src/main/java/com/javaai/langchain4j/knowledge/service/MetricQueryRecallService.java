@@ -3,7 +3,7 @@ package com.javaai.langchain4j.knowledge.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.javaai.langchain4j.agent.assistant.MetricValueRecallExtractor;
+import com.javaai.langchain4j.knowledge.assistant.MetricValueRecallExtractor;
 import com.javaai.langchain4j.knowledge.dto.BankMetricPoint;
 import com.javaai.langchain4j.knowledge.evidence.EvidenceSource;
 import com.javaai.langchain4j.knowledge.evidence.KnowledgeEvidence;

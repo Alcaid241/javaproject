@@ -10,9 +10,10 @@ public class PromptGovernanceService {
   private static final Map<String, String> ACTIVE =
       Map.ofEntries(
           Map.entry("system.bank-agent-role", "professional-answer"),
-              Map.entry("system.domain-boundary", "professional-answer"),
+          Map.entry("system.domain-boundary", "professional-answer"),
           Map.entry("system.evidence-policy", "professional-answer"),
-              Map.entry("system.safety-policy", "professional-answer"),
+          Map.entry("system.metric-evidence-adjudication", "professional-answer"),
+          Map.entry("system.safety-policy", "professional-answer"),
           Map.entry("system.response-policy", "professional-answer"),
               Map.entry("system.final-answer-context", "professional-answer"),
           Map.entry("system.general-chat", "general-chat"),

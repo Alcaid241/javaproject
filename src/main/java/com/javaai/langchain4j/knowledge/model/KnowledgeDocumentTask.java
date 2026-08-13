@@ -14,6 +14,8 @@ public class KnowledgeDocumentTask {
   private final long size;
   private final Path storedPath;
   private final LocalDateTime uploadedAt;
+  private final String pipelineVersion;
+  private final String graphSpace;
   private volatile KnowledgeDocumentStatus status;
   private volatile int progress;
   private volatile int chunks;
@@ -25,6 +27,12 @@ public class KnowledgeDocumentTask {
 
   public KnowledgeDocumentTask(
       UUID id, Long userId, String fileName, String contentType, long size, Path storedPath) {
+    this(id, userId, fileName, contentType, size, storedPath, "legacy", "legacy");
+  }
+
+  public KnowledgeDocumentTask(
+      UUID id, Long userId, String fileName, String contentType, long size, Path storedPath,
+      String pipelineVersion, String graphSpace) {
     this.id = id;
     this.userId = userId;
     this.fileName = fileName;
@@ -32,6 +40,8 @@ public class KnowledgeDocumentTask {
     this.size = size;
     this.storedPath = storedPath;
     this.uploadedAt = LocalDateTime.now();
+    this.pipelineVersion = pipelineVersion;
+    this.graphSpace = graphSpace;
     this.status = KnowledgeDocumentStatus.QUEUED;
   }
 
@@ -66,7 +76,9 @@ public class KnowledgeDocumentTask {
       Integer currentChunk,
       int entities,
       int relations,
-      String error) {
+      String error,
+      String pipelineVersion,
+      String graphSpace) {
     return new KnowledgeDocumentTask(
         id,
         userId,
@@ -78,9 +90,13 @@ public class KnowledgeDocumentTask {
         status,
         progress,
         chunks,
+        processedChunks,
+        currentChunk,
         entities,
         relations,
-        error);
+        error,
+        pipelineVersion,
+        graphSpace);
   }
 
   private KnowledgeDocumentTask(
@@ -94,9 +110,13 @@ public class KnowledgeDocumentTask {
       KnowledgeDocumentStatus status,
       int progress,
       int chunks,
+      int processedChunks,
+      Integer currentChunk,
       int entities,
       int relations,
-      String error) {
+      String error,
+      String pipelineVersion,
+      String graphSpace) {
     this.id = id;
     this.userId = userId;
     this.fileName = fileName;
@@ -104,6 +124,8 @@ public class KnowledgeDocumentTask {
     this.size = size;
     this.storedPath = storedPath;
     this.uploadedAt = uploadedAt;
+    this.pipelineVersion = pipelineVersion == null ? "legacy" : pipelineVersion;
+    this.graphSpace = graphSpace == null ? this.pipelineVersion : graphSpace;
     this.status = status;
     this.progress = progress;
     this.chunks = chunks;
@@ -141,6 +163,10 @@ public class KnowledgeDocumentTask {
   public LocalDateTime getUploadedAt() {
     return uploadedAt;
   }
+
+  public String getPipelineVersion() { return pipelineVersion; }
+
+  public String getGraphSpace() { return graphSpace; }
 
   public KnowledgeDocumentStatus getStatus() {
     return status;

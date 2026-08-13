@@ -45,7 +45,7 @@ public class GraphQuerySkill implements AgentSkill {
   }
 
   public String description() {
-    return "查询Neo4j知识图谱证据，只有图谱无结果或不可用时才使用向量降级检索";
+    return "仅查询LLM-Wiki Neo4j知识图谱证据";
   }
 
   public TaskType taskType() {

@@ -2,6 +2,8 @@
 package com.javaai.langchain4j.knowledge.service;
 
 import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentStatus;
+import com.javaai.langchain4j.knowledge.ingestion.KnowledgeIngestionRouter;
+import com.javaai.langchain4j.knowledge.ingestion.KnowledgeGraphSpaceCleanerRouter;
 import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentTask;
 import com.javaai.langchain4j.knowledge.repository.KnowledgeGraphRepository;
 import java.io.IOException;
@@ -31,8 +33,9 @@ public class KnowledgeDocumentService {
   private static final Set<String> ALLOWED_EXTENSIONS = Set.of("pdf");
 
   private final KnowledgeTaskStore taskStore;
-  private final KnowledgeGraphIngestionProcessor processor;
+  private final KnowledgeIngestionRouter ingestionRouter;
   private final KnowledgeGraphRepository graphRepository;
+  private final KnowledgeGraphSpaceCleanerRouter graphCleaner;
   private final KnowledgeTaskCoordinator coordinator;
   private final KnowledgeDocumentDeletionService deletionService;
   private final KnowledgeChunkTaskStore chunkTaskStore;
@@ -41,16 +44,18 @@ public class KnowledgeDocumentService {
 
   public KnowledgeDocumentService(
       KnowledgeTaskStore taskStore,
-      KnowledgeGraphIngestionProcessor processor,
+      KnowledgeIngestionRouter ingestionRouter,
       KnowledgeGraphRepository graphRepository,
+      KnowledgeGraphSpaceCleanerRouter graphCleaner,
       KnowledgeTaskCoordinator coordinator,
       KnowledgeDocumentDeletionService deletionService,
       KnowledgeChunkTaskStore chunkTaskStore,
       @Value("${knowledge.graph.upload-dir}") String uploadDir,
       @Value("${knowledge.graph.max-file-size-bytes}") long maxFileSize) {
     this.taskStore = taskStore;
-    this.processor = processor;
+    this.ingestionRouter = ingestionRouter;
     this.graphRepository = graphRepository;
+    this.graphCleaner = graphCleaner;
     this.coordinator = coordinator;
     this.deletionService = deletionService;
     this.chunkTaskStore = chunkTaskStore;
@@ -78,9 +83,10 @@ public class KnowledgeDocumentService {
 
     KnowledgeDocumentTask task =
         new KnowledgeDocumentTask(
-            taskId, userId, originalName, file.getContentType(), file.getSize(), target);
+            taskId, userId, originalName, file.getContentType(), file.getSize(), target,
+            ingestionRouter.activePipelineId(), ingestionRouter.activePipelineId());
     taskStore.save(task);
-    processor.process(task);
+    ingestionRouter.process(task);
     return task;
   }
 
@@ -105,12 +111,12 @@ public class KnowledgeDocumentService {
     if (!Files.isRegularFile(task.getStoredPath())) {
       throw new IllegalStateException("原始上传文件不存在，无法重新解析");
     }
-    graphRepository.deleteDocument(id.toString());
+    graphCleaner.deleteDocument(task.getGraphSpace(), id.toString());
     chunkTaskStore.deleteForDocument(id.toString());
     task.resetForReparse();
     taskStore.save(task);
     coordinator.clear(id);
-    processor.process(task);
+    ingestionRouter.process(task);
     return task;
   }
 

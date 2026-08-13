@@ -26,7 +26,7 @@ public class SemanticSearchSkill implements AgentSkill {
   }
 
   public String description() {
-    return "优先从Neo4j知识图谱召回相关年报证据，图谱无结果时才使用向量降级检索";
+    return "仅从LLM-Wiki Neo4j知识图谱召回相关年报证据";
   }
 
   public TaskType taskType() {

@@ -52,6 +52,10 @@ const chainSourceEdges = computed(() => {
   return semantic.length > 0 ? semantic : graph.value.edges
 })
 
+const isMetricValueEdge = (type: string) => type === 'OF_METRIC' || type === 'HAS_VALUE'
+const isDocumentValueEdge = (type: string) => type === 'REPORTS' || type === 'CONTAINS_FACT'
+const isDocumentBankEdge = (type: string) => type === 'PUBLISHED' || type === 'PUBLISHED_BY'
+
 const selectedEdges = computed(() => selectedNode.value
   ? graph.value.edges.filter(edge => edge.source === selectedNode.value?.id || edge.target === selectedNode.value?.id)
   : [],
@@ -78,7 +82,7 @@ const highlightedEdgeIds = computed(() => {
 
   if (selected.type === 'METRIC') {
     edges
-      .filter(edge => edge.type === 'OF_METRIC' && (edge.source === selected.id || edge.target === selected.id))
+      .filter(edge => isMetricValueEdge(edge.type) && (edge.source === selected.id || edge.target === selected.id))
       .forEach(edge => {
         include(edge)
         valueIds.add(otherEnd(edge, selected.id))
@@ -89,7 +93,7 @@ const highlightedEdgeIds = computed(() => {
     documentIds.add(selected.id)
   } else if (selected.type === 'BANK') {
     edges
-      .filter(edge => edge.type === 'PUBLISHED' && (edge.source === selected.id || edge.target === selected.id))
+      .filter(edge => isDocumentBankEdge(edge.type) && (edge.source === selected.id || edge.target === selected.id))
       .forEach(edge => {
         include(edge)
         documentIds.add(otherEnd(edge, selected.id))
@@ -111,7 +115,7 @@ const highlightedEdgeIds = computed(() => {
   // 从选中的指标值反查来源文档。
   for (const valueId of valueIds) {
     edges
-      .filter(edge => edge.type === 'REPORTS' && (edge.source === valueId || edge.target === valueId))
+      .filter(edge => isDocumentValueEdge(edge.type) && (edge.source === valueId || edge.target === valueId))
       .forEach(edge => {
         include(edge)
         documentIds.add(otherEnd(edge, valueId))
@@ -123,13 +127,13 @@ const highlightedEdgeIds = computed(() => {
     edges
       .filter(edge =>
         (edge.source === documentId || edge.target === documentId)
-        && (edge.type === 'PUBLISHED' || edge.type === 'FOR_PERIOD'),
+        && (isDocumentBankEdge(edge.type) || edge.type === 'FOR_PERIOD'),
       )
       .forEach(include)
 
     if (expandAllDocumentValues) {
       edges
-        .filter(edge => edge.type === 'REPORTS' && (edge.source === documentId || edge.target === documentId))
+        .filter(edge => isDocumentValueEdge(edge.type) && (edge.source === documentId || edge.target === documentId))
         .forEach(edge => {
           include(edge)
           valueIds.add(otherEnd(edge, documentId))
@@ -140,7 +144,7 @@ const highlightedEdgeIds = computed(() => {
   // 每个已选指标值都补齐其指标定义关系。
   for (const valueId of valueIds) {
     edges
-      .filter(edge => edge.type === 'OF_METRIC' && (edge.source === valueId || edge.target === valueId))
+      .filter(edge => isMetricValueEdge(edge.type) && (edge.source === valueId || edge.target === valueId))
       .forEach(include)
   }
 

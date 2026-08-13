@@ -20,6 +20,10 @@ public class KnowledgeSchemaMigration {
   public void migrate() {
     addColumn("knowledge_document", "processed_chunks", "INT NOT NULL DEFAULT 0");
     addColumn("knowledge_document", "current_chunk", "INT NULL");
+    addColumn("knowledge_document", "pipeline_version", "VARCHAR(32) NOT NULL DEFAULT 'legacy'");
+    addColumn("knowledge_document", "graph_space", "VARCHAR(32) NOT NULL DEFAULT 'legacy'");
+    addColumn("llm_wiki_extracted_fact", "metric_code", "VARCHAR(100) NULL");
+    addColumn("llm_wiki_extracted_fact", "canonical_name", "VARCHAR(255) NULL");
     addColumn("knowledge_document_chunk", "attempts", "INT NOT NULL DEFAULT 0");
     addColumn("knowledge_document_chunk", "duration_ms", "BIGINT NULL");
     addColumn("knowledge_document_chunk", "error_message", "VARCHAR(1000) NULL");

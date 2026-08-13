@@ -3,6 +3,7 @@ package com.javaai.langchain4j.knowledge.service;
 
 import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentTask;
 import com.javaai.langchain4j.knowledge.repository.KnowledgeGraphRepository;
+import com.javaai.langchain4j.knowledge.ingestion.KnowledgeGraphSpaceCleanerRouter;
 import java.nio.file.Files;
 import java.util.Set;
 import java.util.UUID;
@@ -20,18 +21,18 @@ public class KnowledgeDocumentDeletionService {
 
   private final KnowledgeTaskStore taskStore;
   private final KnowledgeChunkTaskStore chunkTaskStore;
-  private final KnowledgeGraphRepository graphRepository;
+  private final KnowledgeGraphSpaceCleanerRouter graphCleaner;
   private final KnowledgeTaskCoordinator coordinator;
   private final Set<UUID> activeDeletions = ConcurrentHashMap.newKeySet();
 
   public KnowledgeDocumentDeletionService(
       KnowledgeTaskStore taskStore,
       KnowledgeChunkTaskStore chunkTaskStore,
-      KnowledgeGraphRepository graphRepository,
+      KnowledgeGraphSpaceCleanerRouter graphCleaner,
       KnowledgeTaskCoordinator coordinator) {
     this.taskStore = taskStore;
     this.chunkTaskStore = chunkTaskStore;
-    this.graphRepository = graphRepository;
+    this.graphCleaner = graphCleaner;
     this.coordinator = coordinator;
   }
 
@@ -43,7 +44,7 @@ public class KnowledgeDocumentDeletionService {
     try {
       KnowledgeDocumentTask task = taskStore.find(documentId).orElse(null);
       if (task == null) return;
-      graphRepository.deleteDocument(documentId.toString());
+      graphCleaner.deleteDocument(task.getGraphSpace(), documentId.toString());
       Files.deleteIfExists(task.getStoredPath());
       chunkTaskStore.deleteForDocument(documentId.toString());
       taskStore.remove(documentId);

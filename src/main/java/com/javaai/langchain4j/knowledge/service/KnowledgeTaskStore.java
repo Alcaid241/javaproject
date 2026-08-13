@@ -96,6 +96,8 @@ public class KnowledgeTaskStore {
     entity.setFileSize(task.getSize());
     entity.setStoredPath(task.getStoredPath().toString());
     entity.setStatus(task.getStatus().name());
+    entity.setPipelineVersion(task.getPipelineVersion());
+    entity.setGraphSpace(task.getGraphSpace());
     entity.setProgress(task.getProgress());
     entity.setChunks(task.getChunks());
     entity.setProcessedChunks(task.getProcessedChunks());
@@ -124,7 +126,9 @@ public class KnowledgeTaskStore {
         entity.getCurrentChunk(),
         value(entity.getEntities()),
         value(entity.getRelations()),
-        entity.getErrorMessage());
+        entity.getErrorMessage(),
+        value(entity.getPipelineVersion(), "legacy"),
+        value(entity.getGraphSpace(), "legacy"));
   }
 
   private int value(Integer value) {
@@ -133,5 +137,9 @@ public class KnowledgeTaskStore {
 
   private long value(Long value) {
     return value == null ? 0L : value;
+  }
+
+  private String value(String value, String fallback) {
+    return value == null || value.isBlank() ? fallback : value;
   }
 }

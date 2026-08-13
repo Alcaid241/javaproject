@@ -5,7 +5,7 @@ import com.javaai.langchain4j.common.ApiResponse;
 import com.javaai.langchain4j.knowledge.dto.KnowledgeDocumentResponse;
 import com.javaai.langchain4j.knowledge.dto.KnowledgeGraphVisualizationResponse;
 import com.javaai.langchain4j.knowledge.service.KnowledgeDocumentService;
-import com.javaai.langchain4j.knowledge.service.KnowledgeGraphVisualizationService;
+import com.javaai.langchain4j.knowledge.visualization.KnowledgeGraphVisualizationRouter;
 import com.javaai.langchain4j.knowledge.service.KnowledgeGraphNodeDeletionService;
 import com.javaai.langchain4j.user.entity.User;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,12 +30,12 @@ import org.springframework.web.multipart.MultipartFile;
 public class KnowledgeDocumentController {
 
   private final KnowledgeDocumentService documentService;
-  private final KnowledgeGraphVisualizationService visualizationService;
+  private final KnowledgeGraphVisualizationRouter visualizationService;
   private final KnowledgeGraphNodeDeletionService nodeDeletionService;
 
   public KnowledgeDocumentController(
       KnowledgeDocumentService documentService,
-      KnowledgeGraphVisualizationService visualizationService,
+      KnowledgeGraphVisualizationRouter visualizationService,
       KnowledgeGraphNodeDeletionService nodeDeletionService) {
     this.documentService = documentService;
     this.visualizationService = visualizationService;

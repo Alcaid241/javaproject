@@ -27,6 +27,10 @@ public class KnowledgeDocumentEntity {
   private String storedPath;
 
   private String status;
+  @TableField("pipeline_version")
+  private String pipelineVersion;
+  @TableField("graph_space")
+  private String graphSpace;
   private Integer progress;
   private Integer chunks;
 
@@ -103,6 +107,11 @@ public class KnowledgeDocumentEntity {
   public void setStatus(String status) {
     this.status = status;
   }
+
+  public String getPipelineVersion() { return pipelineVersion; }
+  public void setPipelineVersion(String pipelineVersion) { this.pipelineVersion = pipelineVersion; }
+  public String getGraphSpace() { return graphSpace; }
+  public void setGraphSpace(String graphSpace) { this.graphSpace = graphSpace; }
 
   public Integer getProgress() {
     return progress;

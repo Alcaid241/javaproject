@@ -13,6 +13,7 @@ public class BankAgentPromptService {
           "system.bank-agent-role",
           "system.domain-boundary",
           "system.evidence-policy",
+          "system.metric-evidence-adjudication",
           "system.safety-policy",
           "system.response-policy");
 

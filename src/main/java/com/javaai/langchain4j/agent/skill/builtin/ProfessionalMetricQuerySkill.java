@@ -95,28 +95,12 @@ public class ProfessionalMetricQuerySkill implements AgentSkill {
     List<BankMetricPoint> graphPoints = graphLookupTool.lookup(userId, query);
     int expected = query.banks().size() * query.years().size() * query.metricCodes().size();
     if (graphPoints.size() >= expected) {
-      return Optional.of(String.join("\n", graphPoints.stream().map(this::graphAnswerLine).toList()));
+      return Optional.of(graphAnswer(graphPoints));
     }
     if (!graphPoints.isEmpty()) {
       return Optional.of(resolvePartialGraphMiss(userId, conversationId, query, graphPoints));
     }
-    var outcome = recallService.recallFromVectorAfterGraphMiss(userId, query);
-    if (!outcome.handled()) return Optional.empty();
-    List<KnowledgeEvidence> evidence = outcome.evidence();
-    if (evidence.isEmpty()) return Optional.of("知识图谱和向量库均未找到该指标。");
-
-    List<KnowledgeEvidence> uncertain =
-        evidence.stream()
-            .filter(item -> Boolean.TRUE.equals(item.metadata().get("requires_user_confirmation")))
-            .toList();
-    if (!uncertain.isEmpty()) {
-      List<PendingMetricCandidate> pending = uncertain.stream().map(this::pending).toList();
-      pendingStore.save(userId, conversationId, pending);
-      return Optional.of(clarification(pending));
-    }
-
-    return Optional.of(
-        String.join("\n", evidence.stream().map(this::answerLine).toList()));
+    return Optional.of("LLM-Wiki知识图谱未找到该指标。");
   }
 
   /** 保留批量图谱命中，并只为银行×年度×指标笛卡尔积中缺失的组合执行向量补全。 */
@@ -139,18 +123,7 @@ public class ProfessionalMetricQuerySkill implements AgentSkill {
           MetricQuery missing =
               new MetricQuery(
                   query.question(), List.of(bank), List.of(year), List.of(metricCode), List.of(metricName));
-          var outcome = recallService.recallFromVectorAfterGraphMiss(userId, missing);
-          if (!outcome.handled() || outcome.evidence().isEmpty()) {
-            answers.add("**" + bank + year + "年" + metricName + "**：知识图谱和向量库均未找到该指标。");
-            continue;
-          }
-          for (KnowledgeEvidence evidence : outcome.evidence()) {
-            if (Boolean.TRUE.equals(evidence.metadata().get("requires_user_confirmation"))) {
-              pending.add(pending(evidence));
-            } else {
-              answers.add(answerLine(evidence));
-            }
-          }
+          answers.add("**" + bank + year + "年" + metricName + "**：LLM-Wiki知识图谱未找到该指标。");
         }
       }
     }
@@ -238,7 +211,43 @@ public class ProfessionalMetricQuerySkill implements AgentSkill {
         + "**"
         + "（数据来源：《"
         + point.documentName()
-        + "》）。";
+        + "》；原文证据："
+        + evidenceText(point.evidence())
+        + "）。";
+  }
+
+  private String graphAnswer(List<BankMetricPoint> points) {
+    Map<String, List<BankMetricPoint>> groups = points.stream().collect(
+        java.util.stream.Collectors.groupingBy(
+            point -> normalizeBank(point.bank()) + "|" + point.year() + "|" + point.metricCode(),
+            LinkedHashMap::new,
+            java.util.stream.Collectors.toList()));
+    List<String> answers = new java.util.ArrayList<>();
+    for (List<BankMetricPoint> group : groups.values()) {
+      if (group.size() == 1) {
+        answers.add(graphAnswerLine(group.get(0)));
+        continue;
+      }
+      BankMetricPoint first = group.get(0);
+      String observations = group.stream()
+          .map(point -> "- 候选观测值：" + number(point.value()) + point.unit()
+              + "\n  原文证据：" + evidenceText(point.evidence())
+              + "\n  来源文档：《" + point.documentName() + "》")
+          .distinct()
+          .collect(java.util.stream.Collectors.joining("\n"));
+      String documents = group.stream().map(BankMetricPoint::documentName).distinct()
+          .map(name -> "《" + name + "》").collect(java.util.stream.Collectors.joining("、"));
+      answers.add("**" + first.bank() + first.year() + "年" + first.metricName()
+          + "检索到多个候选记录。以下数值字段只是图谱索引，不代表它们都是精确值；"
+          + "必须由回答模型逐项阅读原文证据中的限定词，判断其属于精确值、边界、约数或定性描述：**\n"
+          + observations + "\n数据来源：" + documents + "。");
+    }
+    return String.join("\n", answers);
+  }
+
+  private String evidenceText(String evidence) {
+    String value = text(evidence).trim();
+    return value.isBlank() ? "未提供原文证据" : value;
   }
 
   private String answerLine(KnowledgeEvidence evidence) {

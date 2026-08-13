@@ -13,7 +13,7 @@
     "aliases": ["拨备覆盖", "贷款损失准备覆盖率", "拨备率"],
     "unit": "%",
     "formula": "贷款损失准备余额 / 不良贷款余额 × 100%",
-    "scopeDescription": "衡量贷款损失准备覆盖不良贷款的程度"
+    "scopeDescription": "比例指标，只接受%单位；衡量贷款损失准备覆盖不良贷款的程度，不得提取贷款损失准备金额、拨备余额或亿元数值"
   },
   {
     "code": "LOAN_PROVISION_RATIO",
@@ -21,7 +21,7 @@
     "aliases": ["拨贷比", "贷款损失准备充足率", "拨备率"],
     "unit": "%",
     "formula": "贷款损失准备余额 / 客户贷款总额 × 100%",
-    "scopeDescription": "不得与拨备覆盖率混用"
+    "scopeDescription": "比例指标，只接受%单位；不得与拨备覆盖率混用，也不得提取贷款损失准备金额、拨备余额或亿元数值"
   },
   {
     "code": "NET_INTEREST_MARGIN",
@@ -85,7 +85,7 @@
     "aliases": ["营收", "营业总收入", "经营收入"],
     "unit": "元",
     "formula": "按财务报表营业收入项目",
-    "scopeDescription": "确认币种、单位及合并范围"
+    "scopeDescription": "报告期营业收入发生额；确认币种、单位及合并范围，不得使用利息收入、营业支出、利润总额或其他收入合计"
   },
   {
     "code": "NET_PROFIT",
@@ -93,7 +93,7 @@
     "aliases": ["净利", "税后利润"],
     "unit": "元",
     "formula": "利润总额减所得税费用",
-    "scopeDescription": "应区分集团净利润与归母净利润"
+    "scopeDescription": "报告期发生额；应区分集团净利润、归母净利润、扣非净利润和本行口径，不得将任意相关利润自动归入本指标"
   },
   {
     "code": "NET_INTEREST_INCOME",
@@ -125,7 +125,7 @@
     "aliases": ["归属于本行股东的净利润", "归属于母公司股东的净利润", "归属于普通股股东的净利润"],
     "unit": "元",
     "formula": "归属于母公司股东的净利润",
-    "scopeDescription": "不得与集团净利润或扣非净利润混用"
+    "scopeDescription": "必须明确归属于母公司或本行股东；不得与集团净利润、本行净利润、扣非归母净利润或其他利润项目混用，扣非前后必须写入scope"
   },
   {
     "code": "BASIC_EPS",
@@ -165,7 +165,7 @@
     "aliases": ["职工费用", "员工费用", "职工薪酬"],
     "unit": "元",
     "formula": "采用年报附注披露口径",
-    "scopeDescription": "确认是否包含社会保险、福利及离职后福利"
+    "scopeDescription": "报告期发生的员工成本或职工费用，只接受金额；确认是否包含社会保险、福利及离职后福利；不得使用应付职工薪酬期末余额、员工人数、工资单项或税务调整金额"
   },
   {
     "code": "OPERATING_CASH_FLOW_NET",
@@ -186,18 +186,18 @@
   {
     "code": "FIXED_ASSETS",
     "canonicalName": "固定资产",
-    "aliases": ["固定资产净额", "固定资产账面价值"],
+    "aliases": ["固定资产净额", "固定资产账面价值", "固定资产期末余额"],
     "unit": "元",
     "formula": "采用资产负债表或附注期末账面价值",
-    "scopeDescription": "区分原值、累计折旧和账面净值"
+    "scopeDescription": "期末账面价值，只接受金额；区分集团/本行，区分原值、累计折旧、处置损益和账面净值"
   },
   {
     "code": "INTANGIBLE_ASSETS",
     "canonicalName": "无形资产",
-    "aliases": ["无形资产净额", "无形资产账面价值"],
+    "aliases": ["无形资产净额", "无形资产账面价值", "无形资产期末余额"],
     "unit": "元",
     "formula": "采用资产负债表或附注期末账面价值",
-    "scopeDescription": "区分原值、累计摊销和账面净值"
+    "scopeDescription": "期末账面价值，只接受金额；区分集团/本行，区分原值、累计摊销、增幅和账面净值"
   },
   {
     "code": "RISK_WEIGHTED_ASSETS",
@@ -210,18 +210,18 @@
   {
     "code": "CORPORATE_LOAN_BALANCE",
     "canonicalName": "公司贷款余额",
-    "aliases": ["企业贷款余额", "对公贷款余额", "公司类贷款余额"],
+    "aliases": ["企业贷款余额", "对公贷款余额", "公司类贷款余额", "公司贷款和垫款", "公司贷款及垫款", "公司贷款和垫款余额"],
     "unit": "元",
     "formula": "采用报告期末公司贷款账面余额",
-    "scopeDescription": "确认是否包含票据贴现及境外业务"
+    "scopeDescription": "期末公司、企业或对公贷款余额；确认是否包含垫款、票据贴现及境外业务；不得使用客户贷款和垫款总额、个人贷款、投放金额或平均余额"
   },
   {
     "code": "RETAIL_AUM",
     "canonicalName": "零售客户资产管理规模",
-    "aliases": ["零售AUM", "零售客户AUM", "零售客户总资产"],
+    "aliases": ["零售AUM", "零售客户AUM", "零售客户总资产", "管理零售客户综合资产", "管理零售客户综合资产（AUM）", "零售客户综合资产"],
     "unit": "元",
     "formula": "采用银行年报披露的零售客户资产管理口径",
-    "scopeDescription": "不同银行AUM统计边界可能不同"
+    "scopeDescription": "期末零售客户综合资产或AUM，只接受金额；不同银行AUM统计边界可能不同；不得使用个人贷款余额、个人存款余额、理财余额或养老金客户AUM"
   },
   {
     "code": "RETAIL_CUSTOMER_COUNT",
@@ -229,15 +229,15 @@
     "aliases": ["零售客户数量", "个人客户数", "个人客户数量"],
     "unit": "户",
     "formula": "采用报告期末客户数量",
-    "scopeDescription": "确认是否为累计客户、有效客户或活跃客户"
+    "scopeDescription": "整体零售或个人客户数量，只接受户/万户；确认累计、有效或活跃口径；不得使用某一细分客群、养老金客户、私行客户、信用卡客户或新增客户数量"
   },
   {
     "code": "MOBILE_BANK_MAU",
     "canonicalName": "手机银行月活跃用户数",
-    "aliases": ["手机银行MAU", "手机银行月活跃用户", "月活跃用户数"],
+    "aliases": ["手机银行MAU", "手机银行月活跃用户", "月活跃用户数", "手机银行月活客户", "个人手机银行月活客户", "月活客户"],
     "unit": "户",
     "formula": "采用年报披露的月活跃用户统计口径",
-    "scopeDescription": "确认月份、去重规则及个人或企业用户范围"
+    "scopeDescription": "月活跃客户数量，只接受户/万户；确认月份、去重规则、个人/企业及组合渠道范围；不得使用注册客户数、累计触达次数、交易笔数或企业网银月活"
   },
   {
     "code": "WEALTH_MANAGEMENT_AUM",
@@ -258,10 +258,10 @@
   {
     "code": "TECH_FINANCE_LOAN_BALANCE",
     "canonicalName": "科技金融贷款余额",
-    "aliases": ["科技企业贷款余额", "科技型企业贷款余额", "科技金融贷款"],
+    "aliases": ["科技企业贷款余额", "科技型企业贷款余额", "人民币科技型企业贷款余额", "科创企业贷款余额", "科技金融贷款"],
     "unit": "元",
     "formula": "采用年报披露的科技金融贷款期末余额",
-    "scopeDescription": "确认科技企业认定标准和贷款范围"
+    "scopeDescription": "报告期末科技型、科技企业或科创企业贷款余额，只接受金额；确认认定标准和贷款范围；不得使用贷款投放金额、同比增速、客户数或服务企业数"
   },
   {
     "code": "GREEN_LOAN_BALANCE",
@@ -269,7 +269,7 @@
     "aliases": ["绿色信贷余额", "绿色融资余额", "绿色贷款"],
     "unit": "元",
     "formula": "采用监管绿色贷款统计口径",
-    "scopeDescription": "确认监管分类标准、并表范围和报告期"
+    "scopeDescription": "报告期末绿色贷款或绿色信贷余额，只接受金额；确认监管分类标准和并表范围；不得使用绿色贷款投放额、增长率、绿色债券投资余额或绿色贷款客户数"
   },
   {
     "code": "TECH_STAFF_COUNT",

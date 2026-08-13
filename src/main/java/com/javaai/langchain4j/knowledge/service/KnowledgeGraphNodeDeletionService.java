@@ -6,15 +6,19 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class KnowledgeGraphNodeDeletionService {
   private final Neo4jClient neo4j;
   private final KnowledgeDocumentService documents;
+  private final String visibleSpace;
 
-  public KnowledgeGraphNodeDeletionService(Neo4jClient neo4j, KnowledgeDocumentService documents) {
+  public KnowledgeGraphNodeDeletionService(Neo4jClient neo4j, KnowledgeDocumentService documents,
+      @Value("${knowledge.graph.visible-space:llm-wiki}") String visibleSpace) {
     this.neo4j = neo4j;
     this.documents = documents;
+    this.visibleSpace = visibleSpace;
   }
 
   public void delete(Long userId, String visualizationId, String type) {
@@ -41,6 +45,7 @@ public class KnowledgeGraphNodeDeletionService {
   }
 
   private String queryFor(String type) {
+    if ("llm-wiki".equals(visibleSpace)) return llmWikiQueryFor(type);
     return switch (type) {
       case "BANK" -> deleteById("Bank");
       case "REPORTING_PERIOD" -> deleteById("ReportingPeriod");
@@ -53,6 +58,24 @@ public class KnowledgeGraphNodeDeletionService {
           WITH collect(value) AS nodes
           FOREACH (node IN nodes | DETACH DELETE node)
           RETURN size(nodes) AS deleted
+          """;
+      default -> throw new IllegalArgumentException("不允许删除此类型的节点: " + type);
+    };
+  }
+
+  private String llmWikiQueryFor(String type) {
+    return switch (type) {
+      case "BANK" -> deleteById("LlmWikiBank");
+      case "REPORTING_PERIOD" -> deleteById("LlmWikiReportingPeriod");
+      case "METRIC_VALUE" -> deleteById("LlmWikiExtractedFact");
+      case "METRIC" ->
+          """
+          MATCH (metric:LlmWikiMetric {id: $nodeId})
+          OPTIONAL MATCH (fact:LlmWikiExtractedFact)-[:OF_METRIC]->(metric)
+          WITH metric,collect(fact) AS facts
+          FOREACH (fact IN facts | DETACH DELETE fact)
+          DETACH DELETE metric
+          RETURN size(facts)+1 AS deleted
           """;
       default -> throw new IllegalArgumentException("不允许删除此类型的节点: " + type);
     };

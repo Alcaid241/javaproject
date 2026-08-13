@@ -3,6 +3,7 @@ package com.javaai.langchain4j.knowledge.service;
 
 import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentStatus;
 import com.javaai.langchain4j.knowledge.model.KnowledgeDocumentTask;
+import com.javaai.langchain4j.knowledge.ingestion.KnowledgeIngestionRouter;
 import java.util.List;
 import java.util.Set;
 import org.slf4j.Logger;
@@ -24,22 +25,22 @@ public class KnowledgeTaskRecoveryService {
           KnowledgeDocumentStatus.WRITING_GRAPH);
 
   private final KnowledgeTaskStore taskStore;
-  private final KnowledgeGraphIngestionProcessor processor;
+  private final KnowledgeIngestionRouter ingestionRouter;
   private final KnowledgeDocumentDeletionService deletionService;
 
   public KnowledgeTaskRecoveryService(
       KnowledgeTaskStore taskStore,
-      KnowledgeGraphIngestionProcessor processor,
+      KnowledgeIngestionRouter ingestionRouter,
       KnowledgeDocumentDeletionService deletionService) {
     this.taskStore = taskStore;
-    this.processor = processor;
+    this.ingestionRouter = ingestionRouter;
     this.deletionService = deletionService;
   }
 
   @EventListener(ApplicationReadyEvent.class)
   public void recoverAfterStartup() {
     List<KnowledgeDocumentTask> tasks = taskStore.listByStatuses(RECOVERABLE);
-    tasks.forEach(processor::process);
+    tasks.forEach(ingestionRouter::process);
     taskStore
         .listByStatuses(Set.of(KnowledgeDocumentStatus.CANCELLING))
         .forEach(

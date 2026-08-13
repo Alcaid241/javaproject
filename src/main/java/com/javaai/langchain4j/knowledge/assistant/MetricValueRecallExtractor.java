@@ -1,5 +1,5 @@
 /** 文件职责：从高置信度向量片段中抽取本次查询指定的指标数值。 */
-package com.javaai.langchain4j.agent.assistant;
+package com.javaai.langchain4j.knowledge.assistant;
 
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;

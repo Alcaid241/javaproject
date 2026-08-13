@@ -22,7 +22,9 @@ class KnowledgeDocumentPersistenceTest {
         store.save(task);
 
         verify(mapper).insert(argThat((KnowledgeDocumentEntity entity) ->
-                entity.getChunks()==33 && entity.getProcessedChunks()==12 && entity.getCurrentChunk()==13));
+                entity.getChunks()==33 && entity.getProcessedChunks()==12 && entity.getCurrentChunk()==13
+                        && "legacy".equals(entity.getPipelineVersion())
+                        && "legacy".equals(entity.getGraphSpace())));
     }
 
     @Test void sharedDocumentLookupDoesNotFilterByUploader() {
@@ -38,6 +40,8 @@ class KnowledgeDocumentPersistenceTest {
         KnowledgeDocumentTask document=new KnowledgeTaskStore(mapper).requireOwned(id,99L);
 
         assertThat(document.getUserId()).isEqualTo(7L);
+        assertThat(document.getPipelineVersion()).isEqualTo("legacy");
+        assertThat(document.getGraphSpace()).isEqualTo("legacy");
         verify(mapper).selectById(id.toString());
     }
 }

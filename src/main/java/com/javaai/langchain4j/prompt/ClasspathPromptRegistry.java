@@ -124,6 +124,12 @@ public class ClasspathPromptRegistry implements PromptRegistry {
         "1.0.0",
         "prompts/system/evidence-policy.md",
         "事实、计算与证据规则");
+    register(
+        result,
+        "system.metric-evidence-adjudication",
+        "1.0.0",
+        "prompts/system/metric-evidence-adjudication.md",
+        "多候选指标值的原文证据裁决规则");
     register(result, "system.safety-policy", "1.0.0", "prompts/system/safety-policy.md", "安全与合规边界");
     register(
         result,

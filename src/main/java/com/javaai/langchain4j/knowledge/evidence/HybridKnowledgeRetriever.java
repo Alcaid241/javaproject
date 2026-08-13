@@ -54,15 +54,6 @@ public class HybridKnowledgeRetriever {
 
   public RetrievalResult searchDetailed(
       Long userId, String question, int limit, MetricQuery metricQuery) {
-    if (metricRecallService != null && metricQuery != null && metricQuery.isExact()) {
-      var recall = metricRecallService.recallWhenMissing(userId, metricQuery);
-      if (recall.handled()) {
-        return new RetrievalResult(
-            recall.evidence().stream().limit(Math.max(1, limit)).toList(),
-            recall.graphFailed(),
-            recall.vectorFailed());
-      }
-    }
     List<KnowledgeEvidence> candidates = new ArrayList<>();
     boolean graphFailed = false;
     boolean vectorFailed = false;
@@ -90,31 +81,6 @@ public class HybridKnowledgeRetriever {
         graphBreaker.onError(0, java.util.concurrent.TimeUnit.NANOSECONDS, error);
       }
     }
-    // Neo4j is the primary online knowledge source. The uploaded file is only
-    // used by the asynchronous ingestion pipeline; vector retrieval is a
-    // fallback and must not add latency when graph evidence is already usable.
-    if (candidates.isEmpty()) {
-      try {
-        for (Content content : vectorRetriever.retrieve(Query.from(question))) {
-          TextSegment segment = content.textSegment();
-          String text = segment.text();
-          String vectorId = metadata(segment, "id");
-          String source = metadata(segment, "source");
-          String documentName = metadata(segment, "document_name");
-          candidates.add(
-              new KnowledgeEvidence(
-                  vectorId.isBlank() ? id(text) : vectorId,
-                  EvidenceSource.VECTOR,
-                  documentName,
-                  text,
-                  0.75,
-                  Map.of("source", source, "document_name", documentName)));
-        }
-      } catch (RuntimeException ignored) {
-        vectorFailed = true;
-      }
-    }
-
     Map<String, KnowledgeEvidence> deduplicated = new LinkedHashMap<>();
     candidates.stream()
         .sorted(Comparator.comparingDouble(KnowledgeEvidence::score).reversed())
@@ -142,13 +108,6 @@ public class HybridKnowledgeRetriever {
 
   private String safe(String value) {
     return value == null ? "" : value;
-  }
-
-  private String metadata(TextSegment segment, String key) {
-    if (segment == null || segment.metadata() == null || !segment.metadata().containsKey(key)) {
-      return "";
-    }
-    return safe(segment.metadata().getString(key));
   }
 
   public record RetrievalResult(

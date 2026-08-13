@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS knowledge_document (
     content_type VARCHAR(150) NULL,
     file_size BIGINT NOT NULL DEFAULT 0,
     stored_path VARCHAR(1000) NOT NULL,
+    pipeline_version VARCHAR(32) NOT NULL DEFAULT 'legacy',
+    graph_space VARCHAR(32) NOT NULL DEFAULT 'legacy',
     status VARCHAR(32) NOT NULL,
     progress INT NOT NULL DEFAULT 0,
     chunks INT NOT NULL DEFAULT 0,
@@ -103,6 +105,31 @@ CREATE TABLE IF NOT EXISTS annual_report_metric_candidate (
     INDEX idx_metric_candidate_document_status (document_id, validation_status),
     INDEX idx_metric_candidate_lookup (metric_code, report_year, metric_scope),
     CONSTRAINT fk_metric_candidate_document
+        FOREIGN KEY (document_id) REFERENCES knowledge_document(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS llm_wiki_extracted_fact (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    document_id VARCHAR(36) NOT NULL,
+    user_id BIGINT NOT NULL,
+    bank_name VARCHAR(255) NULL,
+    report_year INT NULL,
+    metric_code VARCHAR(100) NOT NULL,
+    canonical_name VARCHAR(255) NOT NULL,
+    metric_name VARCHAR(255) NOT NULL,
+    metric_scope VARCHAR(100) NULL,
+    raw_value VARCHAR(255) NOT NULL,
+    raw_unit VARCHAR(64) NULL,
+    pdf_page INT NOT NULL,
+    evidence LONGTEXT NOT NULL,
+    extraction_status VARCHAR(24) NOT NULL,
+    skill_hash VARCHAR(64) NOT NULL,
+    requirements_hash VARCHAR(64) NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    INDEX idx_llm_wiki_fact_document (document_id),
+    INDEX idx_llm_wiki_fact_metric (metric_code,report_year),
+    CONSTRAINT fk_llm_wiki_fact_document
         FOREIGN KEY (document_id) REFERENCES knowledge_document(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
