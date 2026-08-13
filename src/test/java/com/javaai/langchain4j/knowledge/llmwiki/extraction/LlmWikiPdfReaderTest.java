@@ -3,6 +3,8 @@ package com.javaai.langchain4j.knowledge.llmwiki.extraction;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.file.Path;
+
+import com.javaai.langchain4j.knowledge.llmwiki.model.LlmWikiPage;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
