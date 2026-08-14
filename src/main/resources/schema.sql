@@ -133,6 +133,18 @@ CREATE TABLE IF NOT EXISTS llm_wiki_extracted_fact (
         FOREIGN KEY (document_id) REFERENCES knowledge_document(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS llm_wiki_vector_record (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    document_id VARCHAR(36) NOT NULL,
+    vector_id VARCHAR(64) NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_llm_wiki_vector_id (vector_id),
+    INDEX idx_llm_wiki_vector_document (document_id),
+    CONSTRAINT fk_llm_wiki_vector_document
+        FOREIGN KEY (document_id) REFERENCES knowledge_document(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS user_analysis_preference (
     user_id BIGINT NOT NULL,
     preferred_banks TEXT NULL,

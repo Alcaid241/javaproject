@@ -14,7 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class LlmWikiPdfReaderTest {
-  @TempDir Path temp;
+  @TempDir
+  Path temp;
 
   @Test
   void preservesPhysicalPdfPageNumbers() throws Exception {

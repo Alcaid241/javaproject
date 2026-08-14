@@ -4,6 +4,7 @@ import com.javaai.langchain4j.knowledge.llmwiki.extraction.*;
 import com.javaai.langchain4j.knowledge.llmwiki.model.LlmWikiPage;
 import com.javaai.langchain4j.knowledge.llmwiki.graph.LlmWikiGraphRepository;
 import com.javaai.langchain4j.knowledge.llmwiki.prompt.*;
+import com.javaai.langchain4j.knowledge.llmwiki.vector.LlmWikiVectorIndexer;
 import com.javaai.langchain4j.knowledge.model.*;
 import com.javaai.langchain4j.knowledge.service.*;
 import java.nio.file.Files;
@@ -26,11 +27,12 @@ public class LlmWikiKnowledgeIngestionPipeline implements KnowledgeIngestionPipe
   private final LlmWikiExtractionService extraction;
   private final LlmWikiFactStore facts;
   private final LlmWikiGraphRepository graph;
+  private final LlmWikiVectorIndexer vectors;
 
   public LlmWikiKnowledgeIngestionPipeline(
       KnowledgeTaskStore tasks, KnowledgeTaskCoordinator coordinator, LlmWikiPdfReader pdfReader,
       LlmWikiPromptBundleLoader prompts, LlmWikiExtractionService extraction, LlmWikiFactStore facts,
-      LlmWikiGraphRepository graph) {
+      LlmWikiGraphRepository graph, LlmWikiVectorIndexer vectors) {
     this.tasks = tasks;
     this.coordinator = coordinator;
     this.pdfReader = pdfReader;
@@ -38,6 +40,7 @@ public class LlmWikiKnowledgeIngestionPipeline implements KnowledgeIngestionPipe
     this.extraction = extraction;
     this.facts = facts;
     this.graph = graph;
+    this.vectors = vectors;
   }
 
   @Override public String id() { return ID; }
@@ -72,9 +75,11 @@ public class LlmWikiKnowledgeIngestionPipeline implements KnowledgeIngestionPipe
       task.beginGraphWrite();
       tasks.save(task);
       var stats = graph.replaceDocument(task, extracted, bundle.skillHash(), bundle.requirementsHash());
+      var vectorStats = vectors.replace(task, extracted, bundle.skillHash(), bundle.requirementsHash());
       task.complete(batches, stats.facts(), stats.relations());
       tasks.save(task);
-      log.info("LLM-Wiki限定信息提取完成: taskId={}, pages={}, facts={}", task.getId(), pages.size(), extracted.size());
+      log.info("LLM-Wiki限定信息提取完成: taskId={}, pages={}, facts={}, vectors={}, vectorAvailable={}",
+          task.getId(), pages.size(), extracted.size(), vectorStats.indexed(), vectorStats.available());
     } catch (TaskCancelled cancelled) {
       KnowledgeDocumentTask current = tasks.find(submitted.getId()).orElse(null);
       if (current != null && current.getStatus() != KnowledgeDocumentStatus.DELETING) {
